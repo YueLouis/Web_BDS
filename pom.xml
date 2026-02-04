@@ -18,6 +18,10 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <failOnMissingWebXml>false</failOnMissingWebXml>
+
+        <!-- Tomcat config - can be overridden by Railway -->
+        <maven.tomcat.port>8080</maven.tomcat.port>
+        <maven.tomcat.path>/batdongsan</maven.tomcat.path>
     </properties>
 
     <dependencies>
@@ -122,8 +126,8 @@
                 <artifactId>tomcat7-maven-plugin</artifactId>
                 <version>2.2</version>
                 <configuration>
-                    <port>8080</port>
-                    <path>/batdongsan</path>
+                    <port>${maven.tomcat.port}</port>
+                    <path>${maven.tomcat.path}</path>
                 </configuration>
             </plugin>
         </plugins>
